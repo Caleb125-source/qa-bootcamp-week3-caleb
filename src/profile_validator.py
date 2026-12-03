@@ -23,7 +23,9 @@ def is_notified(user: UserProfile) -> bool:
     # .get() returns None instead of raising KeyError when a key is missing.
     # "or {}" also covers settings being present but set to None.
     settings = user.get("settings") or {}
-    return settings.get("notifications", False)
+    # "is True" turns a missing or None notifications value into False,
+    # so the function always returns a real boolean.
+    return settings.get("notifications") is True
 
 
 if __name__ == "__main__":
